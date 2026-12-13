@@ -2,37 +2,27 @@ from collections import Counter
 import sys
 
 with open(sys.argv[1]) as f:
-  prog = f.read().strip()
+  contents = f.read().strip()
 
 CHARS = 'roygbv'
-
-
-def dist(target, curr):
-  if target <= curr:
-    target += 6
-  return target - curr
 
 
 def p1(prog):
   ans = i = 0
   for p in prog:
     target = CHARS.index(p)
-    ans += dist(target, i)
+    if target <= i:
+      target += 6
+    ans += target - i
     i = target % 6
   print(ans)
 
 
 def p2(prog):
   prog = Counter(prog)
-  out = ''
-  out += 'r' * prog['r']
-  out += 'v' * prog['v']
-  out += 'b' * prog['b']
-  out += 'g' * prog['g']
-  out += 'y' * prog['y']
-  out += 'o' * prog['o']
+  out = ''.join(k * v for k, v in prog.items())
   p1(out)
 
 
-p1(prog)
-p2(prog)
+p1(contents)
+p2(contents)
